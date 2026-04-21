@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GARIS.id | Portal Berita Independen</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .landing-page {
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(139, 0, 0, 0.7), rgba(0, 0, 0, 0.5)),
+          url("images/logo.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+
+      .landing-container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .landing-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at 30% 50%,
+          rgba(255, 193, 7, 0.08) 0%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        pointer-events: none;
+      }
+
+      .landing-content {
+        position: relative;
+        text-align: center;
+        padding: 2rem;
+        max-width: 850px;
+        animation: fadeInUp 0.8s ease;
+        z-index: 2;
+      }
+
+      .badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #ffc107, #ff8f00);
+        color: #1a1a1a;
+        padding: 8px 22px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+      }
+
+      .landing-title {
+        font-size: 5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+        letter-spacing: -2px;
+      }
+
+      .landing-title span {
+        color: #ffc107;
+        text-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+      }
+
+      .landing-subtitle {
+        font-size: 1.2rem;
+        color: #ffe0b2;
+        letter-spacing: 2px;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      .landing-desc {
+        color: #ffccbc;
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+        font-size: 1.05rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .landing-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-bottom: 3.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        padding: 14px 36px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        background: linear-gradient(135deg, #ffc107, #ffa000);
+        color: #1a1a1a;
+        box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(255, 193, 7, 0.6);
+        background: linear-gradient(135deg, #ffd54f, #ffb300);
+      }
+
+      .btn-secondary {
+        padding: 14px 36px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        color: white;
+        border: 2px solid #ffc107;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: #ffc107;
+        color: #1a1a1a;
+        transform: translateY(-4px);
+        border-color: #ffc107;
+      }
+
+      .landing-stats {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        padding: 0.8rem 1.8rem;
+        border-radius: 60px;
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        min-width: 130px;
+      }
+
+      .stat-number {
+        display: block;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #ffc107;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #ffe0b2;
+        letter-spacing: 0.5px;
+      }
+
+      .landing-page::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ffc107, #d32f2f, #ffc107, #d32f2f);
+        z-index: 100;
+      }
+
+      .landing-page::after {
+        content: "";
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #d32f2f, #ffc107, #d32f2f, #ffc107);
+        z-index: 100;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .landing-title {
+          font-size: 2.8rem;
+        }
+        .landing-subtitle {
+          font-size: 0.9rem;
+        }
+        .landing-stats {
+          gap: 1rem;
+        }
+        .stat {
+          padding: 0.5rem 1rem;
+          min-width: 100px;
+        }
+        .stat-number {
+          font-size: 1.3rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+          padding: 10px 24px;
+          font-size: 0.9rem;
+        }
+        .landing-content {
+          padding: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .landing-title {
+          font-size: 2.2rem;
+        }
+        .landing-buttons {
+          gap: 1rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+          padding: 8px 20px;
+          font-size: 0.85rem;
+        }
+        .stat {
+          padding: 0.4rem 0.8rem;
+          min-width: 80px;
+        }
+        .stat-number {
+          font-size: 1.1rem;
+        }
+        .stat-label {
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="landing-page">
+    <div class="landing-container">
+      <div class="landing-overlay"></div>
+      <div class="landing-content">
+        <div class="badge">🔥 BREAKING NEWS 🔥</div>
+        <h1 class="landing-title">GARIS<span>.id</span></h1>
+        <p class="landing-subtitle">
+          KRIMINAL · NARKOTIKA · PENCABULAN · KEKERASAN SEKSUAL · BENCANA ALAM
+        </p>
+        <p class="landing-desc">
+          Menyajikan berita terkini, faktual, dan independen.<br />
+          <strong style="color: #ffc107"
+            >Suara untuk keadilan dan kebenaran.</strong
+          >
+        </p>
+        <div class="landing-buttons">
+          <a href="home.html" class="btn-primary">📰 Baca Berita</a>
+          <a href="login.html" class="btn-secondary">👑 Admin Area</a>
+        </div>
+        <div class="landing-stats">
+          <div class="stat">
+            <span class="stat-number">500+</span
+            ><span class="stat-label">Berita Terbit</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">24/7</span
+            ><span class="stat-label">Update Setiap Hari</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">5</span
+            ><span class="stat-label">Kategori Utama</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

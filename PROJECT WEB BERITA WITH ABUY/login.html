@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | GARIS.id</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="login-page">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <h2>GARIS<span>.id</span></h2>
+          <p>Masuk ke panel redaksi</p>
+        </div>
+        <form id="loginForm">
+          <div class="input-group">
+            <label>📧 Email / Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              placeholder="admin"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label>🔒 Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-login">Login ke Dashboard</button>
+        </form>
+        <div class="login-info">
+          <p>
+            🔐 Demo Akses: <strong>admin</strong> / <strong>admin123</strong>
+          </p>
+          <small>Khusus untuk redaksi GARIS.id</small>
+        </div>
+        <div class="login-back">
+          <a href="home.html">← Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

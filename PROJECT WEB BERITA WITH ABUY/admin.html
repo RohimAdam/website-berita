@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | GARIS.id</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <div class="logo">
+        <h1>
+          GARIS<span>.id</span>
+          <span
+            style="
+              font-size: 0.8rem;
+              background: var(--red);
+              padding: 4px 12px;
+              border-radius: 30px;
+            "
+            >ADMIN</span
+          >
+        </h1>
+      </div>
+      <div class="admin-nav">
+        <span class="admin-user">👤 Redaksi Utama</span>
+        <a
+          href="home.html"
+          class="nav-btn"
+          style="background: var(--yellow); color: black"
+          >🏠 Lihat Website</a
+        >
+        <button id="logoutBtn" class="nav-btn logout-btn">🚪 Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <div class="admin-sidebar">
+        <div class="sidebar-menu">
+          <div class="menu-item active" data-tab="manage">
+            <span>📰</span> Kelola Berita
+          </div>
+          <div class="menu-item" data-tab="add">
+            <span>➕</span> Tambah Berita
+          </div>
+          <div class="menu-item" data-tab="stats">
+            <span>📊</span> Statistik
+          </div>
+        </div>
+      </div>
+      <div class="admin-main">
+        <div id="tabAdd" class="admin-tab">
+          <div class="form-card">
+            <h2>✏️ Buat Berita Baru</h2>
+            <div class="form-group">
+              <label>Judul Berita</label>
+              <input
+                type="text"
+                id="newsTitle"
+                placeholder="Contoh: Polisi Tangkap Sindikat Narkoba"
+              />
+            </div>
+            <div class="form-group">
+              <label>Path Gambar (folder images/)</label>
+              <input
+                type="text"
+                id="newsImage"
+                placeholder="contoh: perampokan minimarket.jpg"
+              />
+              <small style="color: #666"
+                >Masukkan nama file gambar yang ada di folder images/</small
+              >
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Tanggal Kejadian</label>
+                <input type="date" id="newsDate" />
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="newsCategory">
+                  <option value="Kriminal">Kriminal</option>
+                  <option value="Narkotika">Narkotika</option>
+                  <option value="Pencabulan">Pencabulan</option>
+                  <option value="Kekerasan Seksual">Kekerasan Seksual</option>
+                  <option value="Bencana Alam">Bencana Alam</option>
+                  <option value="Umum">Umum</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Lokasi Kejadian</label>
+              <input
+                type="text"
+                id="newsLocation"
+                placeholder="Jakarta, Medan, Surabaya"
+              />
+            </div>
+            <div class="form-group">
+              <label>Isi Berita (Deskripsi Lengkap)</label>
+              <textarea
+                id="newsDesc"
+                rows="6"
+                placeholder="Tulis detail berita lengkap..."
+              ></textarea>
+            </div>
+            <button class="btn-submit" id="submitNewsBtn">
+              📌 Publikasikan Berita
+            </button>
+          </div>
+        </div>
+
+        <div id="tabManage" class="admin-tab active-tab">
+          <div class="manage-header">
+            <h2>📋 Daftar Semua Berita</h2>
+            <div class="search-box">
+              <input type="text" id="searchNews" placeholder="Cari berita..." />
+            </div>
+          </div>
+          <div id="adminNewsList" class="admin-news-list"></div>
+        </div>
+
+        <div id="tabStats" class="admin-tab">
+          <div class="stats-cards">
+            <div class="stat-card">
+              <div class="stat-icon">📰</div>
+              <div class="stat-detail">
+                <h3 id="totalNewsCount">0</h3>
+                <p>Total Berita</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🏷️</div>
+              <div class="stat-detail">
+                <h3 id="categoryCount">0</h3>
+                <p>Kategori Aktif</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📅</div>
+              <div class="stat-detail">
+                <h3 id="latestDate">-</h3>
+                <p>Berita Terbaru</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <h3>✏️ Edit Berita</h3>
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>Judul</label><input type="text" id="editTitle" />
+        </div>
+        <div class="form-group">
+          <label>Path Gambar</label
+          ><input
+            type="text"
+            id="editImage"
+            placeholder="nama file gambar.jpg"
+          />
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label><input type="date" id="editDate" />
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="editCategory">
+            <option value="Kriminal">Kriminal</option>
+            <option value="Narkotika">Narkotika</option>
+            <option value="Pencabulan">Pencabulan</option>
+            <option value="Kekerasan Seksual">Kekerasan Seksual</option>
+            <option value="Bencana Alam">Bencana Alam</option>
+            <option value="Umum">Umum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Lokasi</label><input type="text" id="editLocation" />
+        </div>
+        <div class="form-group">
+          <label>Deskripsi Lengkap</label
+          ><textarea id="editDesc" rows="5"></textarea>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-submit" id="saveEditBtn">Simpan Perubahan</button>
+          <button class="btn-cancel" id="cancelEditBtn">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
